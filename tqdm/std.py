@@ -414,10 +414,7 @@ class tqdm(Comparable):
         sign = '-' if t < 0 else ''
         mins, s = divmod(abs(int(t)), 60)
         h, m = divmod(mins, 60)
-        d, h = divmod(h, 24)
-        if d:
-            return f'{sign}{d:d}d {h:02d}:{m:02d}:{s:02d}'
-        return f'{sign}{h:02d}:{m:02d}:{s:02d}' if h else f'{sign}{m:02d}:{s:02d}'
+        return f'{sign}{h:d}:{m:02d}:{s:02d}' if h else f'{sign}{m:02d}:{s:02d}'
 
     @staticmethod
     def format_num(n):
